@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berry Garden — Cake Menu | Guwahati</title>
+  <meta name="description" content="Fresh cakes, theme cakes & hampers in Guwahati. Browse flavours, weights & order directly on WhatsApp." />
+  <meta property="og:title" content="Berry Garden — Digital Cake Menu" />
+  <meta property="og:description" content="Browse fresh cakes, theme cakes & hampers in Guwahati and order in 1 tap on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E8F0;
+      color: #0F172A;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #FFFBFB;
+      box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+      position: relative;
+      padding-bottom: 94px;
+    }
+
+    /* Top Preview Strip */
+    .preview-banner {
+      background: #0F172A;
+      color: #CBD5E1;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.35px;
+      padding: 10px 12px;
+    }
+    .preview-banner span { color: #F9A8D4; }
+
+    .content { padding: 14px 16px 0; }
+
+    /* Hero Card */
+    .hero-card {
+      background: #FFFFFF;
+      border: 1px solid #FBCFE8;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(190, 24, 93, 0.06);
+    }
+    .pill-tag {
+      display: inline-block;
+      background: #FDF2F8;
+      color: #BE185D;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .shop-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .shop-loc { font-size: 13px; color: #64748B; margin-bottom: 12px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-fresh { background: #FEF3C7; color: #92400E; }
+    .badge-open { background: #DCFCE7; color: #15803D; }
+
+    .hero-actions { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; }
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #16A34A; color: #FFFFFF; }
+    .btn-dir { background: #FDF2F8; color: #BE185D; border: 1.5px solid #FBCFE8; }
+
+    /* Category Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #FFFBFB;
+      padding: 14px 0 10px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 15px;
+      min-height: 38px;
+      border-radius: 999px;
+      border: 1px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab-btn.active {
+      background: #BE185D;
+      color: #FFFFFF;
+      border-color: #BE185D;
+    }
+
+    /* Menu Cards */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 6px 0 10px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .section-count { font-size: 12px; color: #64748B; font-weight: 500; }
+
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
+    .menu-card {
+      background: #FFFFFF;
+      border: 1px solid #F1F5F9;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+    .menu-info { flex: 1; }
+    .menu-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 3px; }
+    .veg-dot {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid #16A34A;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .veg-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: #16A34A;
+      border-radius: 50%;
+    }
+    .menu-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+    .pop-badge {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 700;
+      background: #FDF2F8;
+      color: #BE185D;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+    .menu-desc { font-size: 12px; color: #64748B; }
+    .menu-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .sub-price { font-size: 11px; color: #64748B; margin-top: -4px; }
+    .order-mini {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: #FDF2F8;
+      color: #BE185D;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Custom Theme Cakes Dark Card */
+    .custom-card {
+      margin-top: 20px;
+      background: #0F172A;
+      border: 1.5px solid #BE185D;
+      border-radius: 20px;
+      padding: 18px;
+      color: #FFFFFF;
+    }
+    .custom-pill {
+      display: inline-block;
+      background: #F9A8D4;
+      color: #0F172A;
+      font-family: 'Poppins', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .custom-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .custom-item {
+      background: #1E293B;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .custom-item:last-child { margin-bottom: 0; }
+    .custom-name { font-family: 'Poppins', sans-serif; font-size: 14.5px; font-weight: 600; color: #FFFFFF; }
+    .custom-desc { font-size: 12px; color: #CBD5E1; margin-top: 2px; }
+    .custom-price { font-family: 'Poppins', sans-serif; font-size: 15.5px; font-weight: 700; color: #FFFFFF; }
+    .order-custom {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      background: #BE185D;
+      color: #FFFFFF;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Info & Timings Card */
+    .info-card {
+      margin-top: 20px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .info-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 5px 0;
+      color: #475569;
+    }
+    .hours-row strong { color: #0F172A; font-weight: 600; }
+    .hours-row .green { color: #16A34A; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid #E2E8F0; margin: 12px 0; }
+    .address-line { font-size: 13px; color: #475569; }
+    .sample-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #64748B;
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 20px 16px 8px;
+      color: #64748B;
+      font-size: 11.5px;
+    }
+    .footer strong { color: #334155; }
+
+    /* Sticky Bottom WhatsApp Bar */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: #0F172A;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.2);
+      z-index: 40;
+    }
+    .sticky-title { font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 700; color: #FFFFFF; }
+    .sticky-sub { font-size: 11px; color: #94A3B8; }
+    .sticky-btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: #16A34A;
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="preview-banner">
+      CUSTOM PREVIEW FOR <span>BERRY GARDEN</span> • BY PIXEL & PIN
+    </div>
+
+    <div class="content">
+      <!-- Hero Card -->
+      <section class="hero-card">
+        <span class="pill-tag">FRESH CAKES & BAKERY</span>
+        <h1 class="shop-name">Berry Garden</h1>
+        <p class="shop-loc">📍 Guwahati, Assam • 100% Freshly Baked</p>
+        <div class="badges">
+          <span class="badge badge-fresh">🎂 Custom & Theme Cakes</span>
+          <span class="badge badge-open">● Open Today • 10 AM – 9 PM</span>
+        </div>
+        <div class="hero-actions">
+          <button class="btn btn-wa" onclick="orderCake('a custom cake', '')">Order on WhatsApp</button>
+          <a class="btn btn-dir" href="https://www.google.com/maps/search/?api=1&query=Berry+Garden+Guwahati+4QCP%2BCW" target="_blank" rel="noopener">Directions</a>
+        </div>
+      </section>
+
+      <!-- Category Tabs -->
+      <div class="tabs-wrap">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="filterMenu('all', this)">All</button>
+          <button class="tab-btn" onclick="filterMenu('classic', this)">Classic Cakes</button>
+          <button class="tab-btn" onclick="filterMenu('premium', this)">Premium</button>
+          <button class="tab-btn" onclick="filterMenu('treats', this)">Brownies & Jar</button>
+          <button class="tab-btn" onclick="filterMenu('theme', this)">Theme Cakes</button>
+        </div>
+      </div>
+
+      <!-- Menu Section -->
+      <section id="menu-section">
+        <div class="section-head">
+          <h2 class="section-title">Cake Menu</h2>
+          <span class="section-count" id="menu-count">8 Items</span>
+        </div>
+
+        <div class="menu-list">
+          <div class="menu-card" data-cat="classic">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot" title="Eggless Available"></span>
+                <span class="menu-name">Belgian Chocolate Truffle</span>
+                <span class="pop-badge">BESTSELLER</span>
+              </div>
+              <p class="menu-desc">Rich dark ganache sponge • Eggless available</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹499</span>
+              <span class="sub-price">½ kg • 1 kg ₹949</span>
+              <button class="order-mini" onclick="orderCake('Belgian Chocolate Truffle Cake', '1/2 kg - ₹499')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="classic">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Fresh Pineapple Cream</span>
+              </div>
+              <p class="menu-desc">Light vanilla sponge with juicy pineapple chunks</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹399</span>
+              <span class="sub-price">½ kg • 1 kg ₹749</span>
+              <button class="order-mini" onclick="orderCake('Fresh Pineapple Cream Cake', '1/2 kg - ₹399')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="classic">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Classic Black Forest</span>
+              </div>
+              <p class="menu-desc">Whipped cream, dark chocolate flakes & cherries</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹429</span>
+              <span class="sub-price">½ kg • 1 kg ₹799</span>
+              <button class="order-mini" onclick="orderCake('Classic Black Forest Cake', '1/2 kg - ₹429')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="classic">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Butterscotch Crunch</span>
+              </div>
+              <p class="menu-desc">Caramel drizzle & crunchy praline layers</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹449</span>
+              <span class="sub-price">½ kg • 1 kg ₹849</span>
+              <button class="order-mini" onclick="orderCake('Butterscotch Crunch Cake', '1/2 kg - ₹449')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="premium">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Red Velvet Cream Cheese</span>
+                <span class="pop-badge">POPULAR</span>
+              </div>
+              <p class="menu-desc">Soft cocoa velvet sponge with cream cheese frosting</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹599</span>
+              <span class="sub-price">½ kg • 1 kg ₹1,149</span>
+              <button class="order-mini" onclick="orderCake('Red Velvet Cream Cheese Cake', '1/2 kg - ₹599')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="premium">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Blueberry / Rasmalai Fusion</span>
+              </div>
+              <p class="menu-desc">Signature bakery flavours • Pre-order recommended</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹649</span>
+              <span class="sub-price">½ kg • 1 kg ₹1,249</span>
+              <button class="order-mini" onclick="orderCake('Blueberry / Rasmalai Fusion Cake', '1/2 kg - ₹649')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="treats">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Fudgy Walnut Brownies (Box of 4)</span>
+              </div>
+              <p class="menu-desc">Gooey dark chocolate squares • Gift box ready</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹299</span>
+              <button class="order-mini" onclick="orderCake('Fudgy Walnut Brownies (Box of 4)', '₹299')">Order →</button>
+            </div>
+          </div>
+
+          <div class="menu-card" data-cat="treats">
+            <div class="menu-info">
+              <div class="menu-top">
+                <span class="veg-dot"></span>
+                <span class="menu-name">Cupcake Assortment (Box of 6)</span>
+              </div>
+              <p class="menu-desc">Chocolate, Vanilla & Red Velvet swirls</p>
+            </div>
+            <div class="menu-right">
+              <span class="price">₹349</span>
+              <button class="order-mini" onclick="orderCake('Cupcake Assortment (Box of 6)', '₹349')">Order →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Theme Cakes Card -->
+      <section class="custom-card" id="theme-section">
+        <span class="custom-pill">CUSTOM ORDERS</span>
+        <h2 class="custom-title">Birthday & Theme Cakes</h2>
+
+        <div class="custom-item">
+          <div>
+            <div class="custom-name">Photo / Kids Theme Cake</div>
+            <div class="custom-desc">Custom design, colour & name topper • Order 1 day prior</div>
+          </div>
+          <div class="menu-right">
+            <span class="custom-price">From ₹799</span>
+            <button class="order-custom" onclick="orderCake('a Photo / Kids Theme Cake', 'Custom Design')">Enquire →</button>
+          </div>
+        </div>
+
+        <div class="custom-item">
+          <div>
+            <div class="custom-name">2-Tier Anniversary / Wedding Cake</div>
+            <div class="custom-desc">Custom flavour & floral finish • 2 kg & above</div>
+          </div>
+          <div class="menu-right">
+            <span class="custom-price">From ₹1,899</span>
+            <button class="order-custom" onclick="orderCake('a 2-Tier Anniversary / Wedding Cake', '2 kg+')">Enquire →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timings & Location -->
+      <section class="info-card">
+        <h2 class="info-title">Store Timings & Orders</h2>
+        <div class="hours-row"><span>Mon – Sun</span><strong>10:00 AM – 9:00 PM</strong></div>
+        <div class="hours-row"><span>Same-Day Cakes</span><span class="green">Available (Order before 4 PM)</span></div>
+        <div class="hours-row"><span>Custom Theme Cakes</span><strong>24 Hrs Prior Notice</strong></div>
+        <hr class="divider" />
+        <p class="address-line">📍 Berry Garden, Guwahati, Assam</p>
+        <div class="sample-note">
+          <strong>Preview Note:</strong> Sample flavours, prices & timings shown above. All rates, photos, and exact store hours will be updated to match Berry Garden's real menu.
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <p>Digital Cake Menu Preview for <strong>Berry Garden</strong> • Built by Pixel & Pin Studio</p>
+      </footer>
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <div class="sticky-cta">
+      <div>
+        <div class="sticky-title">Need a custom cake?</div>
+        <div class="sticky-sub">Send design photo on WhatsApp</div>
+      </div>
+      <button class="sticky-btn" onclick="orderCake('a custom cake design', '')">WhatsApp Now</button>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_WHATSAPP = "917002085606";
+
+    function filterMenu(category, clickedBtn) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      clickedBtn.classList.add('active');
+
+      const menuSection = document.getElementById('menu-section');
+      const themeSection = document.getElementById('theme-section');
+      const cards = document.querySelectorAll('.menu-card');
+
+      if (category === 'theme') {
+        menuSection.classList.add('hidden');
+        themeSection.classList.remove('hidden');
+        return;
+      }
+
+      menuSection.classList.remove('hidden');
+      themeSection.classList.toggle('hidden', category !== 'all');
+
+      let count = 0;
+      cards.forEach(card => {
+        const match = category === 'all' || card.dataset.cat === category;
+        card.classList.toggle('hidden', !match);
+        if (match) count++;
+      });
+      document.getElementById('menu-count').textContent = count + (count === 1 ? ' Item' : ' Items');
+    }
+
+    function orderCake(item, price) {
+      const priceText = price ? ` (${price})` : '';
+      const msg = `Hi Berry Garden! I saw ${item}${priceText} on your digital cake menu and would like to place an order.`;
+      window.open(`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
